@@ -1,6 +1,10 @@
 {
   "Profiles": [
     {
+      "Name": "CompactFull",
+      "Actions": []
+    },
+    {
       "Name": "SFMainPolicy",
       "Actions": [
         {

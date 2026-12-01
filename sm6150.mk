@@ -41,7 +41,7 @@ PRODUCT_PACKAGES += \
 
 # Scheduler profiles
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+    $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/task_profiles.json
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -189,15 +189,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
-
-# Task profiles
-# Override only CompactFull: compactAllSystem() applies it to every process,
-# including the ones without a per-pid cgroup, where reading memory.current
-# can only fail. This kernel (4.14) has neither memory.reclaim (5.19+) nor
-# process_madvise(2) (5.10+), so the profile has nothing to do anyway.
-# CompactAnon/CompactFile are left untouched.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
