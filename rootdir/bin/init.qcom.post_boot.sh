@@ -50,16 +50,6 @@ case "$soc_id" in
     echo 65 > /proc/sys/kernel/sched_downmigrate
     echo 85 > /proc/sys/kernel/sched_upmigrate
 
-    # configure governor settings for little cluster
-    echo "schedutil" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-    echo 500 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us
-    echo 20000 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us
-
-    # configure governor settings for big cluster
-    echo "schedutil" > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor
-    echo 500 > /sys/devices/system/cpu/cpu6/cpufreq/schedutil/up_rate_limit_us
-    echo 20000 > /sys/devices/system/cpu/cpu6/cpufreq/schedutil/down_rate_limit_us
-
     # Configure default schedTune value for foreground/top-app
     echo 1 > /dev/stune/foreground/schedtune.prefer_idle
     echo 10 > /dev/stune/top-app/schedtune.boost
@@ -147,16 +137,6 @@ case "$soc_id" in
     echo 65 > /proc/sys/kernel/sched_upmigrate_boosted
     echo 65 > /proc/sys/kernel/sched_downmigrate
     echo 85 > /proc/sys/kernel/sched_upmigrate
-
-    # configure governor settings for little cluster
-    echo "schedutil" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-    echo 500 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us
-    echo 20000 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us
-
-    # configure governor settings for big cluster
-    echo "schedutil" > /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor
-    echo 500 > /sys/devices/system/cpu/cpu6/cpufreq/schedutil/up_rate_limit_us
-    echo 20000 > /sys/devices/system/cpu/cpu6/cpufreq/schedutil/down_rate_limit_us
 
     # Configure default schedTune value for foreground/top-app
     echo 1 > /dev/stune/foreground/schedtune.prefer_idle
@@ -355,16 +335,7 @@ function configure_memory_parameters() {
 configure_memory_parameters
 
     # BORE Scheduler tunning
-    echo 1 > /proc/sys/kernel/sched_boost
     echo 1 > /proc/sys/kernel/sched_child_runs_first
-    echo 1 > /proc/sys/kernel/sched_cstate_aware
-    echo 0 > /proc/sys/kernel/sched_energy_aware
-    echo 1 > /proc/sys/kernel/sched_sync_hint_enable
-    echo 6000000 > /proc/sys/kernel/sched_latency_ns
-    echo 1000000 > /proc/sys/kernel/sched_min_granularity_ns
-    echo 500000 > /proc/sys/kernel/sched_wakeup_granularity_ns
-    echo 250000 > /proc/sys/kernel/sched_migration_cost_ns
-    echo 64 > /proc/sys/kernel/sched_nr_migrate
     echo 8000000 > /proc/sys/kernel/sched_burst_cache_lifetime
     echo 2 > /proc/sys/kernel/sched_burst_fork_atavistic
     echo 12 > /proc/sys/kernel/sched_burst_penalty_offset

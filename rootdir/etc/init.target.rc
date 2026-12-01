@@ -94,10 +94,6 @@ on boot
     start rmt_storage
     start rfs_access
 
-    # Set thermal mode to evaluation
-    chown system system /sys/class/thermal/thermal_message/sconfig
-    write /sys/class/thermal/thermal_message/sconfig 10
-
     # Set doze mode permissions
     chown system system /sys/devices/platform/soc/soc:qcom,dsi-display/doze_mode
     chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display/doze_mode
@@ -114,7 +110,6 @@ on boot
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/device_prepare
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/fingerdown_wait
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/vendor
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/request_vreg
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/simulate_irq
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/finger_irq
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/request_vreg
@@ -127,7 +122,6 @@ on boot
 
     # Create fingerprint related directory
     mkdir /mnt/vendor/persist/goodix 0770 system system
-    mkdir /mnt/vendor/persist/fpc 0770 system system
 
     # Touchpanel
     chmod 0664 /sys/devices/virtual/touch/touch_dev/double_tap
@@ -171,10 +165,6 @@ on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
 on charger
-    wait /dev/block/platform/soc/1da4000.ufshc/by-name/system
-    mount erofs /dev/block/platform/soc/1da4000.ufshc/by-name/system / ro
-
-    wait /dev/block/platform/soc/1da4000.ufshc/by-name/persist
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist nosuid nodev barrier=1
 
     start vendor.hvdcp_opti
